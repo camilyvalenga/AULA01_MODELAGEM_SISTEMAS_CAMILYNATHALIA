@@ -35,7 +35,7 @@ function carregarDoLocalStorage() {
         const produtosObjetos = JSON.parse(dadosSalvos);
         produtosObjetos.forEach((p) => {
             const pedido = new PedidoAcai(
-                p.nome, p.telefone, p.bairro, p.tamanho,
+                p.nome, p.telefone, p.bairro, p.tamanho, 
                 p.precoBase, p.adicionais, p.taxaEntrega, p.totalFinal
             );
             listaDePedidos.push(pedido);
@@ -65,7 +65,7 @@ function mostrarErroInline(mensagem) {
 checkboxesAdicionais.forEach(checkbox => {
     checkbox.addEventListener("change", () => {
         const tamanhoSelecionado = document.querySelector('input[name="tamanho"]:checked');
-
+        
         if (!tamanhoSelecionado) {
             mostrarErroInline("Ops! Escolha o tamanho do copo antes de selecionar os adicionais.");
             checkbox.checked = false;
@@ -87,7 +87,7 @@ document.querySelectorAll('input[name="tamanho"]').forEach(radio => {
     radio.addEventListener("change", () => {
         const limiteMaximo = radio.value === "300" ? 2 : 4;
         const selecionados = document.querySelectorAll('.adicional-checkbox:checked');
-
+        
         if (selecionados.length > limiteMaximo) {
             mostrarErroInline(`O copo de ${radio.value}ml aceita até ${limiteMaximo} adicionais. Alguns itens extras foram desmarcados.`);
             for (let i = limiteMaximo; i < selecionados.length; i++) {
@@ -150,7 +150,7 @@ if (campoBusca) {
 
 function obterPedidosFiltrados() {
     const termo = campoBusca ? campoBusca.value.toLowerCase().trim() : "";
-    return listaDePedidos.filter(p =>
+    return listaDePedidos.filter(p => 
         p.nome.toLowerCase().includes(termo) || p.bairro.toLowerCase().includes(termo)
     );
 }
@@ -161,7 +161,7 @@ function solicitarRemocao(indexReal) {
     const btnConfirmar = document.getElementById("btn-modal-confirmar");
 
     textoModal.textContent = `Tem certeza que deseja excluir o pedido de "${listaDePedidos[indexReal].nome}"?`;
-
+    
     btnConfirmar.onclick = function () {
         listaDePedidos.splice(indexReal, 1);
         salvarNoLocalStorage();
@@ -179,7 +179,7 @@ if (botaoLimparTabela) {
         const btnConfirmar = document.getElementById("btn-modal-confirmar");
 
         textoModal.textContent = "Tem certeza que deseja limpar todos os registros do caixa?";
-
+        
         btnConfirmar.onclick = function () {
             listaDePedidos.length = 0;
             salvarNoLocalStorage();
@@ -197,7 +197,7 @@ function renderizarTabela() {
     const mensagemVazia = document.getElementById("mensagem-vazia");
     const contador = document.getElementById("contador-pedidos");
     if (!tbody) return;
-
+    
     tbody.innerHTML = "";
     const filtrados = obterPedidosFiltrados();
 
@@ -213,7 +213,7 @@ function renderizarTabela() {
         const indexReal = listaDePedidos.indexOf(pedido);
         const tr = document.createElement("tr");
 
-        let tagsAdicionais = pedido.adicionais.length > 0
+        let tagsAdicionais = pedido.adicionais.length > 0 
             ? pedido.adicionais.map(ad => `<span class="badge-adicional">${ad}</span>`).join(" ")
             : `<span class="text-muted small">Nenhum adicional</span>`;
 

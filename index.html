@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Açaí do Bairro - Sistema de Pedidos</title>
+    <!-- Bootstrap para os modais e layout leve -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container my-4">
+        <h1 class="mb-2 text-center titulo-principal"><i class="fas fa-ice-cream me-2"></i><i>Naçaída da Balsa</i></h1>
+        <p class="text-center subtitulo mb-4">Monte o seu copo do jeito que você gosta!</p>
+
+        <!-- Alerta inline (substitui os alerts chatos do navegador) -->
+        <div id="mensagem-erro" class="alert alert-danger d-none shadow-sm" role="alert"></div>
+
+        <!-- Formulário principal do pedido -->
+        <form id="pedido-form" class="card p-4 shadow-sm border-0 mb-4">
+            <h4 class="mb-3 secao-titulo">1 - Informações de Contato e Entrega</h4>
+            
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="nome" class="form-label fw-bold">Nome:</label>
+                    <input type="text" id="nome" class="form-control" placeholder="Seu nome completo" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="telefone" class="form-label fw-bold">Telefone (com DDD):</label>
+                    <input type="text" id="telefone" class="form-control" placeholder="(41) 99999-9999" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="bairro" class="form-label fw-bold">Bairro:</label>
+                    <select id="bairro" class="form-select" required>
+                        <option value="">Escolha o bairro...</option>
+                        <option value="Centro (Balsa Nova Sede)">Centro (Balsa Nova Sede) - Taxa R$ 5,00</option>
+                        <option value="São Luiz do Purunã">São Luiz do Purunã - Taxa R$ 10,00</option>
+                        <option value="Bugre">Bugre - Taxa R$ 10,00</option>
+                        <option value="São Caetano">São Caetano - Taxa R$ 10,00</option>
+                        <option value="Jardim Serrinha">Jardim Serrinha (Serrinha) - Taxa R$ 10,00</option>
+                        <option value="Rodeio">Rodeio - Taxa R$ 10,00</option>
+                    </select>
+                </div>
+            </div>
+
+            <h4 class="mb-3 mt-3 secao-titulo">2 - Escolha o Tamanho do Copo</h4>
+            <div class="row mb-3">
+                <div class="col-md-6 mb-2">
+                    <div class="form-check p-3 border rounded option-box">
+                        <input class="form-check-input" type="radio" name="tamanho" id="copo-300" value="300" data-preco="15.00" required>
+                        <label class="form-check-label w-100 fw-bold" for="copo-300">
+                            Copo 300ml - R$ 15,00 
+                            <span class="badge bg-coral float-end text-white">Máx. 2 Adicionais</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <div class="form-check p-3 border rounded option-box">
+                        <input class="form-check-input" type="radio" name="tamanho" id="copo-500" value="500" data-preco="22.00" required>
+                        <label class="form-check-label w-100 fw-bold" for="copo-500">
+                            Copo 500ml - R$ 22,00 
+                            <span class="badge bg-coral float-end text-white">Máx. 4 Adicionais</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="mb-2 secao-titulo">3 -Escolha os Adicionais (8 Opções)</h4>
+            <p class="text-muted small">Cuidado para não passar do limite do copo escolhido pelo Adamastor!</p>
+            
+            <div class="row mb-4">
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input adicional-checkbox" type="checkbox" value="Leite em Pó" id="adic-1">
+                        <label class="form-check-label" for="adic-1">Leite em Pó</label>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input adicional-checkbox" type="checkbox" value="Banana" id="adic-2">
+                        <label class="form-check-label" for="adic-2">Banana</label>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input adicional-checkbox" type="checkbox" value="Granola" id="adic-3">
+                        <label class="form-check-label" for="adic-3">Granola</label>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input adicional-checkbox" type="checkbox" value="Leite Condensado" id="adic-4">
+                        <label class="form-check-label" for="adic-4">Leite Condensado</label>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input adicional-checkbox" type="checkbox" value="Paçoca" id="adic-5">
+                        <label class="form-check-label" for="adic-5">Paçoca</label>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input adicional-checkbox" type="checkbox" value="Morango" id="adic-6">
+                        <label class="form-check-label" for="adic-6">Morango</label>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input adicional-checkbox" type="checkbox" value="Chocobom" id="adic-7">
+                        <label class="form-check-label" for="adic-7">Chocobom</label>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input adicional-checkbox" type="checkbox" value="Cobertura de Morango" id="adic-8">
+                        <label class="form-check-label" for="adic-8">Cobertura Morango</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-coral w-100 py-2 fs-5 text-white fw-bold">Fazer Pedido Agora</button>
+        </form>
+
+        <!-- Seção da Tabela / Histórico -->
+        <div class="card p-4 shadow-sm border-0">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0 secao-titulo">Pedidos Registrados</h2>
+                <span id="contador-pedidos" class="badge bg-secondary">0 pedidos</span>
+            </div>
+
+            <!-- Campo de busca rápida -->
+            <div class="mb-3">
+                <input type="text" id="campo-busca" class="form-control" placeholder="Pesquisar por cliente ou bairro...">
+            </div>
+
+            <div class="table-responsive">
+                <table id="tabela-pedidos" class="table table-hover align-middle">
+                    <thead class="table-roxo-cabecalho">
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Contato / Bairro</th>
+                            <th>Detalhes do Açaí</th>
+                            <th>Total (c/ Taxa)</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Preenchido via script.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="mensagem-vazia" class="text-center text-muted fst-italic my-3" style="display: none;">Nenhum pedido na lista ainda.</p>
+
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                <h3 id="total-caixa" class="h5 mb-0 fw-bold">Total no Caixa: R$ 0,00</h3>
+                <button id="limpar-tabela" class="btn btn-outline-danger btn-sm">Limpar Tudo</button>
+            </div>
+            
+            <!-- Botão exigido pelo professor para abrir o modal do Bootstrap -->
+            <button type="button" class="btn btn-outline-roxo w-100 mt-3" data-bs-toggle="modal" data-bs-target="#modalBootstrap">
+                Ver Conceito Bootstrap & UX
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO (Substitui o confirm nativo) -->
+    <div class="modal fade" id="modalConfirmacao" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-roxo text-white">
+                    <h5 class="modal-title">Confirmação</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modal-confirmacao-texto">
+                    Tem certeza que deseja apagar?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-coral text-white" id="btn-modal-confirmar">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONCEITO BOOTSTRAP -->
+    <div class="modal fade" id="modalBootstrap" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-roxo text-white">
+                    <h5 class="modal-title">Sobre o Projeto & Bootstrap</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>O <strong>Bootstrap</strong> foi escolhido para deixar o sistema super leve, abrindo em menos de 2 segundos mesmo na rede 3G dos motoboys na rua.</p>
+                    <p>Eliminamos totalmente os pop-ups feios de <code>alert()</code> e <code>confirm()</code>, trazendo uma experiência moderna, segura e sem prejuízos para a açaíteria do Adamastor.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

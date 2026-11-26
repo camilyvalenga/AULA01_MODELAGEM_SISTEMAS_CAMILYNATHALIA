@@ -1,0 +1,88 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url(acaiu.jpg.jpeg); 
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 20px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    background-color: rgba(248, 253, 153, 0.97);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.titulo-principal {
+    color: #4a154b;
+    font-weight: bold;
+}
+
+.subtitulo {
+    color: #777;
+}
+
+.secao-titulo {
+    color: #4a154b;
+    font-weight: 600;
+}
+
+/* Cores Personalizadas: Roxo e Coral */
+.bg-roxo, .table-roxo-cabecalho {
+    background-color: #4a154b !important;
+    color: rgb(72, 14, 14) !important;
+}
+
+.table-roxo-cabecalho th {
+    color: white !important;
+}
+
+.btn-coral {
+    background-color: #600152;
+    border-color: #600152;
+    transition: 0.2s;
+}
+
+.btn-coral:hover {
+    background-color: #600152;
+    border-color: #600152;
+}
+
+.bg-coral {
+    background-color: #4a154b !important;
+}
+
+.btn-outline-roxo {
+    color: #4a154b;
+    border-color: #4a154b;
+}
+
+.btn-outline-roxo:hover {
+    background-color: #4a154b;
+    color: white;
+}
+
+.option-box {
+    background-color: #ffd0ff;
+    transition: 0.2s;
+}
+
+.option-box:hover {
+    background-color: #f2e6f2;
+}
+
+.badge-adicional {
+    font-size: 0.75rem;
+    background-color: #ffd5ff;
+    color: #4a154b;
+    margin-right: 3px;
+    margin-bottom: 3px;
+    display: inline-block;
+    padding: 4px 6px;
+    border-radius: 4px;
+}

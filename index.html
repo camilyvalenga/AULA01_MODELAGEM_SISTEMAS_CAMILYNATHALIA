@@ -4,14 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <title>Açaí do Bairro - Sistema de Pedidos</title>
     <!-- Bootstrap para os modais e layout leve -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+=======
+    <title>Cadastro de Produtos - V4</title>
+>>>>>>> c225fe5744a0d093e653c51311d2ef7b88051753
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
+<<<<<<< HEAD
     <div class="container my-4">
         <h1 class="mb-2 text-center titulo-principal"><i class="fas fa-ice-cream me-2"></i><i>Naçaída da Balsa</i></h1>
         <p class="text-center subtitulo mb-4">Monte o seu copo do jeito que você gosta!</p>
@@ -208,6 +213,75 @@
 
     <!-- Script do Bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+=======
+    <div class="container">
+        <h1>Cadastro de Produtos</h1>
+
+        <!-- Formulário de Entrada -->
+        <form id="produto-form">
+            <div class="form-group">
+                <label for="nome">Nome do Produto:</label>
+                <input type="text" id="nome" placeholder="Ex. Notebook" required>
+            </div>
+
+            <div class="form-group">
+                <label for="preco">Preço (R\$):</label>
+                <input type="number" id="preco" step="0.01" placeholder="Ex. 3500.00" required>
+            </div>
+
+            <div class="form-group">
+                <label for="quantidade">Quantidade:</label>
+                <input type="number" id="quantidade" placeholder="Ex. 5" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Adicionar Produto</button>
+        </form>
+
+        <!-- Seção de Listagem e Busca -->
+        <div class="estoque-secao">
+            <h2>Lista de Produtos</h2>
+
+            <!-- Campo de Busca Dinâmica (V4) -->
+            <div class="form-group" id="campo-busca-grupo">
+                <label for="campo-busca">Pesquisar Produto:</label>
+                <input type="text" id="campo-busca" placeholder="Digite o nome do produto para buscar...">
+            </div>
+
+            <table id="tabela-produtos">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Preço</th>
+                        <th>Qtd</th>
+                        <th>Subtotal</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Os produtos serão injetados via JavaScript -->
+                </tbody>
+            </table>
+
+            <!-- Mensagem de feedback caso nenhum produto seja encontrado -->
+            <p id="mensagem-vazia" class="mensagem-vazia" style="display: none;">Nenhum produto foi encontrado.</p>
+
+            <h3 id="total-estoque">Total em Estoque: R\$ 0,00</h3>
+
+            <button id="limpar-tabela" class="btn-danger">Limpar Tudo</button>
+        </div>
+    </div>
+
+    <img src="pinguimdigitando.jpg" alt="" class="img3">
+    <h1 class="balao">cadastrando produtos...</h1>
+
+    <div class="container-imagens-pessoas">
+        <img src="IMG_1725.jpeg" alt="Foto 1" class="img4">
+        <img src="ccdr 2026-10-28 16073187AA575CAAF2.JPG" alt="Foto 2" class="img5">
+    </div>
+
+
+
+>>>>>>> c225fe5744a0d093e653c51311d2ef7b88051753
     <script src="script.js"></script>
 </body>
 

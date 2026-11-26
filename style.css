@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -85,4 +86,177 @@ body {
     display: inline-block;
     padding: 4px 6px;
     border-radius: 4px;
+=======
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url(q.jpg);
+    background-position: center;
+    background-size: cover;
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.btn-primary {
+    background-color: #967391;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+}
+
+.btn-primary:hover {
+    background-color: #7d5e78;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #967391;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fffff0;
+}
+
+.btn-remover {
+    background-color: #d9534f;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-remover:hover {
+    background-color: #c9302c;
+}
+
+.btn-editar {
+    background-color: #f0ad4e;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.btn-editar:hover {
+    background-color: #ec971f;
+}
+
+.btn-danger {
+    background-color: #242324;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-danger:hover {
+    background-color: #000;
+}
+
+.mensagem-vazia {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.img3 {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 30px;
+    width: 200px;
+    height: auto;
+}
+
+.container-imagens-pessoas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+
+.img4 {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 5px solid #ffed87; 
+    border-radius: 4px; 
+}
+
+
+.img5 {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 5px solid #550e4a; 
+    border-radius: 4px; 
+}
+
+.balao {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    margin-top: 10px;
+>>>>>>> c225fe5744a0d093e653c51311d2ef7b88051753
 }
